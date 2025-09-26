@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabha Village Healthcar</title>
+    <style>
+        /* ================== CSS STYLES ================== */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #E6F2FF;
+            --secondary: #00C896;
+            --accent: #FF6B35;
+            --danger: #FF4757;
+            --warning: #FFA726;
+            --success: #00C896;
+            --text: #1A1A1A;
+            --text-light: #6B7280;
+            --bg: #FAFBFC;
+            --card: #FFFFFF;
+            --border: #E5E7EB;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-lg: rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --medical-gradient: linear-gradient(135deg, #0066FF 0%, #00C896 100%);
+            --village-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ================== GLASSMORPHISM EFFECTS ================== */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ================== HEADER STYLES ================== */
+        .header {
+            background: var(--medical-gradient);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 8px 32px rgba(0, 102, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,.1)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="10" cy="10" r="8" fill="url(%23a)"/><circle cx="30" cy="15" r="6" fill="url(%23a)"/><circle cx="50" cy="8" r="10" fill="url(%23a)"/><circle cx="70" cy="12" r="7" fill="url(%23a)"/><circle cx="90" cy="6" r="9" fill="url(%23a)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 5px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.8);
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .lang-btn.active {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ================== NAVIGATION ================== */
+        .nav {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 12px 20px;
+            color: var(--text-light);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 12px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--medical-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-item:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3);
+        }
+
+        .nav-item:hover::before, .nav-item.active::before {
+            opacity: 1;
+        }
+
+        .nav-item.active {
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        /* ================== MAIN CONTENT ================== */
+        .main-content {
+            min-height: calc(100vh - 200px);
+            padding: 3rem 0;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ================== HOME PAGE STYLES ================== */
+        .hero {
+            background: var(--village-gradient);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(240, 147, 251, 0.3);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100"><path d="M0,0 C150,100 350,0 500,50 C650,100 850,0 1000,50 L1000,0 Z" fill="rgba(255,255,255,0.1)"/></svg>') repeat-x;
+            background-size: 1000px 100px;
+            animation: wave 20s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(-100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .village-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--medical-gradient);
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        /* ================== BUTTON STYLES ================== */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-emergency {
+            background: linear-gradient(135deg, var(--danger), #ff6b9d);
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-emergency:hover {
+            background: linear-gradient(135deg, #ff3742, #ff5577);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--text-light), #9CA3AF);
+            box-shadow: 0 4px 15px rgba(107, 114, 128, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #5A6268, #6B7280);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #00e5a0);
+            box-shadow: 0 4px 15px rgba(0, 200, 150, 0.3);
+        }
+
+        /* ================== FORM STYLES ================== */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--card);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* ================== MEDICINE CATALOG STYLES ================== */
+        .medicine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .medicine-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .medicine-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--medical-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .medicine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px var(--shadow-lg);
+        }
+
+        .medicine-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .medicine-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .medicine-card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .medicine-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .stock-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .in-stock {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .out-of-stock {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* ================== PRESCRIPTION STYLES ================== */
+        .prescription-list {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .prescription-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .prescription-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--shadow-lg);
+        }
+
+        .prescription-info h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .prescription-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ================== UPLOAD AREA ================== */
+        .upload-area {
+            border: 3px dashed var(--primary);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--primary-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(0, 102, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .upload-area:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-dark);
+            background: rgba(0, 102, 255, 0.08);
+            transform: scale(1.02);
+        }
+
+        .upload-area.dragover {
+            background: rgba(0, 102, 255, 0.15);
+            border-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .upload-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        /* ================== MODAL STYLES ================== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: var(--card);
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(60px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            background: var(--danger);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* ================== NOTIFICATION STYLES ================== */
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--success), #00e5a0);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 16px;
+            display: none;
+            z-index: 1001;
+            box-shadow: 0 10px 40px rgba(0, 200, 150, 0.3);
+            font-weight: 500;
+            max-width: 400px;
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, var(--danger), #ff6b9d);
+            box-shadow: 0 10px 40px rgba(255, 71, 87, 0.3);
+        }
+
+        .notification.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ================== AUTH CONTAINER STYLES ================== */
+        .auth-container {
+            max-width: 450px;
+            margin: 3rem auto;
+            background: var(--card);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px var(--shadow-lg);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--medical-gradient);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .auth-switch a {
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .auth-switch a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* ================== SEARCH STYLES ================== */
+        .search-container {
+            position: relative;
+            margin: 1.5rem 0;
+            max-width: 500px;
+        }
+
+        .search-container::before {
+            content: '🔍';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            z-index: 1;
+        }
+
+        #medicineSearch {
+            padding-left: 60px;
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        #medicineSearch:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        /* ================== QUICK ACTIONS STYLES ================== */
+        .quick-actions {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .quick-actions h3 {
+            color: var(--text);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ================== EMERGENCY STYLES ================== */
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .emergency-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--danger);
+        }
+
+        .emergency-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px var(--shadow-lg);
+        }
+
+        .emergency-card h3 {
+            color: var(--danger);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .emergency-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .emergency-alert {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid var(--warning);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .emergency-alert h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-alert p {
+            color: #856404;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* ================== ANIMATIONS ================== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* ================== FLOATING ELEMENTS ================== */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.03;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* ================== RESPONSIVE DESIGN ================== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .village-info {
+                grid-template-columns: 1fr;
+            }
+
+            .medicine-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .emergency-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .auth-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+                padding: 2rem;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .info-card {
+                padding: 1.5rem;
+            }
+
+            .medicine-card {
+                padding: 1.5rem;
+            }
+
+            .auth-container {
+                padding: 1.5rem;
+            }
+
+            .nav-item {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ================== DARK MODE SUPPORT ================== */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0F1419;
+                --card: #1A1F2E;
+                --text: #FFFFFF;
+                --text-light: #8B949E;
+                --border: #30363D;
+                --shadow: rgba(0, 0, 0, 0.3);
+                --shadow-lg: rgba(0, 0, 0, 0.4);
+            }
+
+            .glass {
+                background: rgba(26, 31, 46, 0.7);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .upload-area {
+                background: rgba(0, 102, 255, 0.1);
+            }
+        }
+
+        /* ================== ACCESSIBILITY ================== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles for keyboard navigation */
+        .btn:focus,
+        .nav-item:focus,
+        .form-control:focus,
+        .lang-btn:focus {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary: #0000FF;
+                --text: #000000;
+                --bg: #FFFFFF;
+                --border: #000000;
+            }
+
+            .btn {
+                border: 2px solid var(--text);
+            }
+
+            .info-card {
+                border: 2px solid var(--text);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- README COMMENT BLOCK
+    =====================================================
+    NABHA VILLAGE HEALTHCARE APP
+    =====================================================
+    
+    HOW TO RUN:
+    - Simply open this HTML file in any modern web browser
+    - For full functionality including notifications, serve via HTTP (python -m http.server or similar)
+    - No external dependencies required
+    
+    FEATURES REQUIRING HTTPS:
+    - Browser notifications (for medicine restock alerts)
+    - Service worker for offline functionality (optional)
+    
+    LIMITATIONS (EMULATED FEATURES):
+    - No real server backend - all data stored in browser IndexedDB/localStorage
+    - No real-time sync between users
+    - File uploads limited by browser storage
+    - Authentication is client-side only
+    
+    FOR PRODUCTION CONVERSION:
+    - Replace DataService methods with actual API calls
+    - Implement server-side authentication
+    - Add file upload service
+    - Integrate SMS/email notifications
+    - Add payment gateway
+    
+    SAMPLE DATA INCLUDED:
+    - Demo user: admin@nabha.com / password123
+    - 20 medicines (some in stock, some out of stock)
+    - Sample prescriptions and pre-bookings
+    ===================================================== -->
+
+    <!-- AUTHENTICATION PAGES -->
+    <div id="authPages">
+        <!-- LOGIN PAGE -->
+        <div id="loginPage" class="page active">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h2 id="loginTitle">🏥 Nabha Village Healthcare</h2>
+                        <p id="loginSubtitle">Serving our community with care</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail" id="emailLabel">Email:</label>
+                            <input type="email" id="loginEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword" id="passwordLabel">Password:</label>
+                            <input type="password" id="loginPassword" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;" id="loginBtn">Login</button>
+                    </form>
+                    <div class="auth-switch">
+                        <p id="noAccount">Don't have an account? <a href="#registerPage" id="showRegister"><p></p></a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- REGISTER PAGE -->
+        <div id="registerPage" class="page">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h2 id="registerTitle">Create Account</h2>
+                        <p id="registerSubtitle">Join Nabha Healthcare Community</p>
+                    </div>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName" id="nameLabel">Full Name:</label>
+                            <input type="text" id="registerName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail" id="regEmailLabel">Email:</label>
+                            <input type="email" id="registerEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword" id="regPasswordLabel">Password:</label>
+                            <input type="password" id="registerPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPhone" id="phoneLabel">Phone Number:</label>
+                            <input type="tel" id="registerPhone" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;" id="registerBtn">Register</button>
+                    </form>
+                    <div class="auth-switch">
+                        <p id="hasAccount">Already have an account? <a href="#" id="showLogin">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP (shown after login) -->
+    <div id="mainApp" style="display: none;">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="floating-elements">
+                <div class="floating-element" style="left: 10%; animation-delay: 0s;">🏥</div>
+                <div class="floating-element" style="left: 20%; animation-delay: 5s;">💊</div>
+                <div class="floating-element" style="left: 30%; animation-delay: 10s;">🩺</div>
+                <div class="floating-element" style="left: 40%; animation-delay: 15s;">❤️</div>
+                <div class="floating-element" style="left: 50%; animation-delay: 2s;">🌿</div>
+                <div class="floating-element" style="left: 60%; animation-delay: 7s;">⚕️</div>
+                <div class="floating-element" style="left: 70%; animation-delay: 12s;">🏥</div>
+                <div class="floating-element" style="left: 80%; animation-delay: 17s;">💉</div>
+                <div class="floating-element" style="left: 90%; animation-delay: 4s;">🩹</div>
+            </div>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <span class="logo-icon"></span><img src="logo.JPG" height="100px" style="border-radius: 10%;"></span>
+                        <div>
+                            <h1 id="appTitle">Nabha Healthcare</h1>
+                            <small id="appSubtitle">Serving Nabha - 25km from Patiala</small>
+                        </div>
+                    </div>
+                    <div class="header-controls">
+                        <div class="language-selector">
+                            <button class="lang-btn active" data-lang="en">English</button>
+                            <button class="lang-btn" data-lang="hi">हिंदी</button>
+                            <button class="lang-btn" data-lang="pa">ਪੰਜਾਬੀ</button>
+                        </div>
+                        <button class="btn btn-secondary" id="logoutBtn">
+                            <span>🚪</span> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGATION -->
+        <nav class="nav">
+            <div class="container">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-page="home">🏠 <span id="navHome">Home</span></li>
+                    <li class="nav-item" data-page="upload">📄 <span id="navUpload">Upload Prescription</span></li>
+                    <li class="nav-item" data-page="medicines">💊 <span id="navMedicines">Medicine Catalog</span></li>
+                    <li class="nav-item" data-page="prebook">📋 <span id="navPrebook">Pre-book Medicines</span></li>
+                    <li class="nav-item" data-page="profile">👤 <span id="navProfile">My Profile</span></li>
+                    <li class="nav-item" data-page="emergency">🚨 <span id="navEmergency">Emergency</span></li>
+                    <li class="nav-item" data-page="symptomChecker">🩺 <span>Symptom Checker</span></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="container">
+                <!-- HOME PAGE -->
+                <div id="homePage" class="page active">
+                    <div class="hero">
+                        <div class="hero-content">
+                            <h2 id="welcomeTitle">Welcome to Nabha Village Healthcare</h2>
+                            <p id="welcomeSubtitle">Quality healthcare for our farming families, elderly, women & children</p>
+                            <p id="welcomeLocation">🏘️ Proudly serving Nabha Village - 25km from Patiala</p>
+                        </div>
+                    </div>
+                    
+                    <div class="village-info">
+                        <div class="info-card">
+                            <h3 id="populationTitle">👥 Population</h3>
+                            <p><strong>5,000+</strong> residents</p>
+                            <p>Growing community with diverse healthcare needs</p>
+                        </div>
+                        <div class="info-card">
+                            <h3 id="servicesTitle">🏥 Services</h3>
+                            <p id="servicesDesc"><strong>Medicine • Consultation • Emergency</strong></p>
+                            <p>Comprehensive healthcare solutions</p>
+                        </div>
+                        <div class="info-card">
+                            <h3 id="hoursTitle">⏰ Hours</h3>
+                            <p><strong>24/7</strong> Emergency Available</p>
+                            <p>Always here when you need us</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3 id="quickActionsTitle">Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn" onclick="showPage('upload')">
+                                <span>📄</span> <span id="quickUpload">Upload Prescription</span>
+                            </button>
+                            <button class="btn btn-success" onclick="showPage('medicines')">
+                                <span>💊</span> <span id="quickMedicines">Browse Medicines</span>
+                            </button>
+                            <button class="btn btn-emergency pulse" onclick="showPage('emergency')">
+                                <span>🚨</span> <span id="quickEmergency">Emergency Help</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPLOAD PRESCRIPTION PAGE -->
+                <div id="uploadPage" class="page">
+                    <h2 id="uploadTitle">📄 Upload Prescription</h2>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">📁</div>
+                            <p id="uploadInstructions">Click here to select files or drag and drop</p>
+                            <p id="uploadFormats">Supported formats: JPG, PNG, PDF</p>
+                            <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.pdf" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="info-card" style="max-width: 600px; margin: 2rem auto;">
+                        <form id="prescriptionForm">
+                            <div class="form-group">
+                                <label for="doctorName" id="doctorLabel">
+                                    <span>👨‍⚕️</span> Doctor Name:
+                                </label>
+                                <input type="text" id="doctorName" class="form-control" placeholder="Enter doctor's name">
+                            </div>
+                            <div class="form-group">
+                                <label for="prescriptionDate" id="dateLabel">
+                                    <span>📅</span> Date:
+                                </label>
+                                <input type="date" id="prescriptionDate" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="prescriptionNotes" id="notesLabel">
+                                    <span>📝</span> Notes:
+                                </label>
+                                <textarea id="prescriptionNotes" class="form-control" rows="3" placeholder="Additional notes about the prescription..."></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;" id="savePrescriptionBtn">
+                                <span>💾</span> Save Prescription
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="prescriptionList" class="prescription-list"></div>
+                </div>
+
+                <!-- MEDICINE CATALOG PAGE -->
+                <div id="medicinesPage" class="page">
+                    <h2 id="medicinesTitle">💊 Medicine Catalog & Stock</h2>
+                    
+                    <div class="search-container">
+                        <input type="text" id="medicineSearch" class="form-control" placeholder="Search medicines..." style="max-width: 500px;">
+                    </div>
+
+                    <div id="medicineGrid" class="medicine-grid"></div>
+                </div>
+
+                <!-- PREBOOK PAGE -->
+                <div id="prebookPage" class="page">
+                    <h2 id="prebookTitle">📋 Pre-book Out-of-Stock Medicines</h2>
+                    <p id="prebookDescription">Get notified when medicines become available</p>
+                    
+                    <div style="margin: 2rem 0;">
+                        <h3 id="yourPrebooksTitle">Your Pre-bookings</h3>
+                        <div id="prebookList"></div>
+                    </div>
+
+                    <div style="margin: 2rem 0; padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                        <h4 id="adminTitle">🛠️ Admin Mode (Demo)</h4>
+                        <p id="adminDescription">Simulate restocking medicines to trigger notifications</p>
+                        <button class="btn btn-secondary" id="restockBtn">📦 Restock All Out-of-Stock Medicines</button>
+                    </div>
+                </div>
+
+                <!-- PROFILE PAGE -->
+                <div id="profilePage" class="page">
+                    <h2 id="profileTitle">👤 My Profile</h2>
+                    
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <div class="info-card" style="text-align: left; margin-bottom: 2rem;">
+                            <h3 id="personalInfoTitle">Personal Information</h3>
+                            <div id="profileInfo"></div>
+                        </div>
+
+                        <div class="info-card" style="text-align: left; margin-bottom: 2rem;">
+                            <h3 id="healthHistoryTitle">Health History</h3>
+                            <div id="userPrescriptions"></div>
+                        </div>
+
+                        <div class="info-card" style="text-align: left;">
+                            <h3 id="prebookingsTitle">Active Pre-bookings</h3>
+                            <div id="userPrebookings"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMERGENCY PAGE -->
+                <div id="emergencyPage" class="page">
+                    <h2 id="emergencyTitle">🚨 Emergency Services</h2>
+                    
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <div class="info-card" style="background: #fff3cd; border-color: #ffc107; margin-bottom: 2rem;">
+                            <h3 style="color: #856404;" id="emergency24Title">🕐 24/7 Emergency Available</h3>
+                            <p id="emergencyContact">Emergency Contact: +91-1234-567-890</p>
+                        </div>
+                    </div>
+
+                    <div class="village-info">
+                        <div class="info-card">
+                            <h3 id="farmInjuryTitle">🚜 Farm Injury Response</h3>
+                            <p id="farmInjuryDesc">Immediate medical attention for farming accidents</p>
+                            <button class="btn btn-emergency" onclick="requestEmergency('farm_injury')">Request Help</button>
+                        </div>
+                        <div class="info-card">
+                            <h3 id="monsoonTitle">🌧️ Monsoon Health Support</h3>
+                            <p id="monsoonDesc">Preventive care during monsoon season</p>
+                            <button class="btn btn-emergency" onclick="requestEmergency('monsoon_health')">Request Help</button>
+                        </div>
+                        <div class="info-card">
+                            <h3 id="elderlyTitle">👴 24/7 Elderly Care</h3>
+                            <p id="elderlyDesc">Specialized care for senior citizens</p>
+                            <button class="btn btn-emergency" onclick="requestEmergency('elderly_care')">Request Help</button>
+                        </div>
+                    </div>
+
+                    <div style="max-width: 500px; margin: 3rem auto;">
+                        <h3 id="emergencyFormTitle">Emergency Request Form</h3>
+                        <form id="emergencyForm">
+                            <div class="form-group">
+                                <label for="emergencyType" id="emergencyTypeLabel">Type of Emergency:</label>
+                                <select id="emergencyType" class="form-control">
+                                    <option value="farm_injury" id="farmInjuryOption">Farm Injury</option>
+                                    <option value="monsoon_health" id="monsoonOption">Monsoon Health</option>
+                                    <option value="elderly_care" id="elderlyOption">Elderly Care</option>
+                                    <option value="other" id="otherOption">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="emergencyMessage" id="emergencyMessageLabel">Description:</label>
+                                <textarea id="emergencyMessage" class="form-control" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-emergency" style="width: 100%;" id="submitEmergencyBtn">🚨 Submit Emergency Request</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- EMERGENCY PAGE -->
+                <div id="emergencyPage" class="page">
+                    <h2 id="emergencyTitle">🚨 Emergency Services</h2>
+                    
+                    <div class="emergency-alert">
+                        <h3 id="emergency24Title">🕐 24/7 Emergency Available</h3>
+                        <p id="emergencyContact">Emergency Contact: <strong>+91-1234-567-890</strong></p>
+                    </div>
+
+                    <div class="emergency-grid">
+                        <div class="emergency-card">
+                            <h3 id="farmInjuryTitle">🚜 Farm Injury Response</h3>
+                            <p id="farmInjuryDesc">Immediate medical attention for farming accidents and agricultural injuries. Our team is trained to handle rural emergencies.</p>
+                            <button class="btn btn-emergency" onclick="requestEmergency('farm_injury')">
+                                <span>⚡</span> <span id="requestHelp">Request Help</span>
+                            </button>
+                        </div>
+                        <div class="emergency-card">
+                            <h3 id="monsoonTitle">🌧️ Monsoon Health Support</h3>
+                            <p id="monsoonDesc">Preventive care and treatment during monsoon season. Protection against waterborne diseases and seasonal illnesses.</p>
+                            <button class="btn btn-emergency" onclick="requestEmergency('monsoon_health')">
+                                <span>⚡</span> <span id="requestHelp">Request Help</span>
+                            </button>
+                        </div>
+                        <div class="emergency-card">
+                            <h3 id="elderlyTitle">👴 24/7 Elderly Care</h3>
+                            <p id="elderlyDesc">Specialized care for senior citizens with dedicated support for age-related health concerns and mobility issues.</p>
+                            <button class="btn btn-emergency" onclick="requestEmergency('elderly_care')">
+                                <span>⚡</span> <span id="requestHelp">Request Help</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="info-card" style="max-width: 600px; margin: 3rem auto;">
+                        <h3 id="emergencyFormTitle">
+                            <span>📋</span> Emergency Request Form
+                        </h3>
+                        <form id="emergencyForm" style="margin-top: 1.5rem;">
+                            <div class="form-group">
+                                <label for="emergencyType" id="emergencyTypeLabel">
+                                    <span>⚠️</span> Type of Emergency:
+                                </label>
+                                <select id="emergencyType" class="form-control">
+                                    <option value="farm_injury" id="farmInjuryOption">Farm Injury</option>
+                                    <option value="monsoon_health" id="monsoonOption">Monsoon Health</option>
+                                    <option value="elderly_care" id="elderlyOption">Elderly Care</option>
+                                    <option value="other" id="otherOption">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="emergencyMessage" id="emergencyMessageLabel">
+                                    <span>💬</span> Description:
+                                </label>
+                                <textarea id="emergencyMessage" class="form-control" rows="4" required placeholder="Please describe the emergency situation in detail..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-emergency" style="width: 100%;" id="submitEmergencyBtn">
+                                <span>🚨</span> Submit Emergency Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <!-- SYMPTOM CHECKER PAGE -->
+<div id="symptomCheckerPage" class="page">
+    <h2>🩺 AI Symptom Checker</h2>
+    <div class="info-card" style="max-width: 600px; margin: 2rem auto;">
+        <form id="symptomForm">
+            <div class="form-group">
+                <label for="symptomInput">Enter your symptoms:</label>
+                <textarea id="symptomInput" class="form-control" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn">Check Symptoms</button>
+        </form>
+    </div>
+    <div id="symptomResult" class="info-card" style="max-width: 600px; margin: 2rem auto; display: none;">
+        <h3>Possible Conditions</h3>
+        <p id="aiOutput"></p>
+        <small style="color:#FF4757;">⚠️ This is not medical advice. Please consult a doctor.</small>
+    </div>
+</div>
+
+
+
+    <!-- MODALS -->
+    <div id="prescriptionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="prescriptionDetailsTitle">Prescription Details</h3>
+            <div id="prescriptionDetails"></div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        /* ================== JAVASCRIPT CODE ================== */
+        
+        // ================== TRANSLATION SYSTEM ==================
+        const translations = {
+            en: {
+                // Authentication
+                loginTitle: "🏥 Nabha Village Healthcare",
+                loginSubtitle: "Serving our community with care",
+                emailLabel: "Email:",
+                passwordLabel: "Password:",
+                loginBtn: "Login",
+                noAccount: "Don't have an account?",
+                showRegister: "Register here",
+                registerTitle: "Create Account",
+                registerSubtitle: "Join Nabha Healthcare Community",
+                nameLabel: "Full Name:",
+                regEmailLabel: "Email:",
+                regPasswordLabel: "Password:",
+                phoneLabel: "Phone Number:",
+                registerBtn: "Register",
+                hasAccount: "Already have an account?",
+                showLogin: "Login here",
+                
+                // Header & Navigation
+                appTitle: "Nabha Healthcare",
+                appSubtitle: "Serving Nabha - 25km from Patiala",
+                navHome: "Home",
+                navUpload: "Upload Prescription",
+                navMedicines: "Medicine Catalog",
+                navPrebook: "Pre-book Medicines",
+                navProfile: "My Profile",
+                navEmergency: "Emergency",
+                
+                // Home Page
+                welcomeTitle: "Welcome to Nabha Village Healthcare",
+                welcomeSubtitle: "Quality healthcare for our farming families, elderly, women & children",
+                welcomeLocation: "🏘️ Proudly serving Nabha Village - 25km from Patiala",
+                populationTitle: "👥 Population",
+                servicesTitle: "🏥 Services",
+                servicesDesc: "Medicine, Consultation, Emergency",
+                hoursTitle: "⏰ Hours",
+                quickActionsTitle: "Quick Actions",
+                quickUpload: "Upload Prescription",
+                quickMedicines: "Browse Medicines",
+                quickEmergency: "Emergency Help",
+                
+                // Upload Page
+                uploadTitle: "📄 Upload Prescription",
+                uploadInstructions: "📁 Click here to select files or drag and drop",
+                uploadFormats: "Supported formats: JPG, PNG, PDF",
+                doctorLabel: "Doctor Name:",
+                dateLabel: "Date:",
+                notesLabel: "Notes:",
+                savePrescriptionBtn: "💾 Save Prescription",
+                
+                // Medicines Page
+                medicinesTitle: "💊 Medicine Catalog & Stock",
+                
+                // Prebook Page
+                prebookTitle: "📋 Pre-book Out-of-Stock Medicines",
+                prebookDescription: "Get notified when medicines become available",
+                yourPrebooksTitle: "Your Pre-bookings",
+                adminTitle: "🛠️ Admin Mode (Demo)",
+                adminDescription: "Simulate restocking medicines to trigger notifications",
+                restockBtn: "📦 Restock All Out-of-Stock Medicines",
+                
+                // Profile Page
+                profileTitle: "👤 My Profile",
+                personalInfoTitle: "Personal Information",
+                healthHistoryTitle: "Health History",
+                prebookingsTitle: "Active Pre-bookings",
+                
+                // Emergency Page
+                emergencyTitle: "🚨 Emergency Services",
+                emergency24Title: "🕐 24/7 Emergency Available",
+                emergencyContact: "Emergency Contact: +91-1234-567-890",
+                farmInjuryTitle: "🚜 Farm Injury Response",
+                farmInjuryDesc: "Immediate medical attention for farming accidents",
+                monsoonTitle: "🌧️ Monsoon Health Support",
+                monsoonDesc: "Preventive care during monsoon season",
+                elderlyTitle: "👴 24/7 Elderly Care",
+                elderlyDesc: "Specialized care for senior citizens",
+                emergencyFormTitle: "Emergency Request Form",
+                emergencyTypeLabel: "Type of Emergency:",
+                farmInjuryOption: "Farm Injury",
+                monsoonOption: "Monsoon Health",
+                elderlyOption: "Elderly Care",
+                otherOption: "Other",
+                emergencyMessageLabel: "Description:",
+                submitEmergencyBtn: "🚨 Submit Emergency Request",
+                
+                // Common
+                inStock: "In Stock",
+                outOfStock: "Out of Stock",
+                preBookBtn: "Pre-book",
+                viewBtn: "View",
+                deleteBtn: "Delete",
+                requestHelp: "Request Help",
+                prescriptionDetailsTitle: "Prescription Details"
+            },
+            hi: {
+                // Authentication
+                loginTitle: "🏥 नभा गांव स्वास्थ्य सेवा",
+                loginSubtitle: "देखभाल के साथ अपने समुदाय की सेवा करना",
+                emailLabel: "ईमेल:",
+                passwordLabel: "पासवर्ड:",
+                loginBtn: "लॉगिन",
+                noAccount: "क्या आपका कोई खाता नहीं है?",
+                showRegister: "यहां रजिस्टर करें",
+                registerTitle: "खाता बनाएं",
+                registerSubtitle: "नभा स्वास्थ्य समुदाय से जुड़ें",
+                nameLabel: "पूरा नाम:",
+                regEmailLabel: "ईमेल:",
+                regPasswordLabel: "पासवर्ड:",
+                phoneLabel: "फोन नंबर:",
+                registerBtn: "रजिस्टर",
+                hasAccount: "क्या आपका पहले से एक खाता है?",
+                showLogin: "यहां लॉगिन करें",
+                
+                // Header & Navigation
+                appTitle: "नभा स्वास्थ्य सेवा",
+                appSubtitle: "नभा की सेवा - पटियाला से 25 किमी",
+                navHome: "होम",
+                navUpload: "प्रिस्क्रिप्शन अपलोड करें",
+                navMedicines: "दवा सूची",
+                navPrebook: "दवा पहले से बुक करें",
+                navProfile: "मेरी प्रोफ़ाइल",
+                navEmergency: "आपातकाल",
+                
+                // Home Page
+                welcomeTitle: "नभा गांव स्वास्थ्य सेवा में आपका स्वागत है",
+                welcomeSubtitle: "हमारे किसान परिवारों, बुजुर्गों, महिलाओं और बच्चों के लिए गुणवत्तापूर्ण स्वास्थ्य सेवा",
+                welcomeLocation: "🏘️ गर्व से नभा गांव की सेवा कर रहे हैं - पटियाला से 25 किमी",
+                populationTitle: "👥 जनसंख्या",
+                servicesTitle: "🏥 सेवाएं",
+                servicesDesc: "दवा, परामर्श, आपातकाल",
+                hoursTitle: "⏰ समय",
+                quickActionsTitle: "त्वरित क्रियाएं",
+                quickUpload: "प्रिस्क्रिप्शन अपलोड करें",
+                quickMedicines: "दवाएं ब्राउज़ करें",
+                quickEmergency: "आपातकालीन सहायता",
+                
+                // Upload Page
+                uploadTitle: "📄 प्रिस्क्रिप्शन अपलोड करें",
+                uploadInstructions: "📁 फाइलें चुनने के लिए यहां क्लिक करें या खींचें और छोड़ें",
+                uploadFormats: "समर्थित प्रारूप: JPG, PNG, PDF",
+                doctorLabel: "डॉक्टर का नाम:",
+                dateLabel: "तारीख:",
+                notesLabel: "नोट्स:",
+                savePrescriptionBtn: "💾 प्रिस्क्रिप्शन सहेजें",
+                
+                // Medicines Page
+                medicinesTitle: "💊 दवा सूची और स्टॉक",
+                
+                // Prebook Page
+                prebookTitle: "📋 आउट-ऑफ-स्टॉक दवाएं पहले से बुक करें",
+                prebookDescription: "दवाएं उपलब्ध होने पर सूचना प्राप्त करें",
+                yourPrebooksTitle: "आपकी प्री-बुकिंग",
+                adminTitle: "🛠️ एडमिन मोड (डेमो)",
+                adminDescription: "सूचनाएं ट्रिगर करने के लिए दवाओं को रीस्टॉक करने का अनुकरण करें",
+                restockBtn: "📦 सभी आउट-ऑफ-स्टॉक दवाओं को रीस्टॉक करें",
+                
+                // Profile Page
+                profileTitle: "👤 मेरी प्रोफ़ाइल",
+                personalInfoTitle: "व्यक्तिगत जानकारी",
+                healthHistoryTitle: "स्वास्थ्य इतिहास",
+                prebookingsTitle: "सक्रिय प्री-बुकिंग",
+                
+                // Emergency Page
+                emergencyTitle: "🚨 आपातकालीन सेवाएं",
+                emergency24Title: "🕐 24/7 आपातकाल उपलब्ध",
+                emergencyContact: "आपातकालीन संपर्क: +91-1234-567-890",
+                farmInjuryTitle: "🚜 कृषि चोट प्रतिक्रिया",
+                farmInjuryDesc: "खेती की दुर्घटनाओं के लिए तत्काल चिकित्सा ध्यान",
+                monsoonTitle: "🌧️ मानसून स्वास्थ्य सहायता",
+                monsoonDesc: "मानसून के मौसम में निवारक देखभाल",
+                elderlyTitle: "👴 24/7 बुजुर्ग देखभाल",
+                elderlyDesc: "वरिष्ठ नागरिकों के लिए विशेष देखभाल",
+                emergencyFormTitle: "आपातकालीन अनुरोध फॉर्म",
+                emergencyTypeLabel: "आपातकाल का प्रकार:",
+                farmInjuryOption: "कृषि चोट",
+                monsoonOption: "मानसून स्वास्थ्य",
+                elderlyOption: "बुजुर्ग देखभाल",
+                otherOption: "अन्य",
+                emergencyMessageLabel: "विवरण:",
+                submitEmergencyBtn: "🚨 आपातकालीन अनुरोध सबमिट करें",
+                
+                // Common
+                inStock: "स्टॉक में",
+                outOfStock: "स्टॉक से बाहर",
+                preBookBtn: "प्री-बुक करें",
+                viewBtn: "देखें",
+                deleteBtn: "हटाएं",
+                requestHelp: "सहायता का अनुरोध करें",
+                prescriptionDetailsTitle: "प्रिस्क्रिप्शन विवरण"
+            },
+            pa: {
+                // Authentication
+                loginTitle: "🏥 ਨਭਾ ਪਿੰਡ ਸਿਹਤ ਸੇਵਾ",
+                loginSubtitle: "ਦੇਖਭਾਲ ਨਾਲ ਸਾਡੇ ਕਮਿਊਨਿਟੀ ਦੀ ਸੇਵਾ ਕਰਨਾ",
+                emailLabel: "ਈਮੇਲ:",
+                passwordLabel: "ਪਾਸਵਰਡ:",
+                loginBtn: "ਲਾਗਇਨ",
+                noAccount: "ਕੀ ਤੁਹਾਡਾ ਕੋਈ ਖਾਤਾ ਨਹੀਂ ਹੈ?",
+                showRegister: "ਇੱਥੇ ਰਜਿਸਟਰ ਕਰੋ",
+                registerTitle: "ਖਾਤਾ ਬਣਾਓ",
+                registerSubtitle: "ਨਭਾ ਸਿਹਤ ਕਮਿਊਨਿਟੀ ਵਿੱਚ ਸ਼ਾਮਿਲ ਹੋਵੋ",
+                nameLabel: "ਪੂਰਾ ਨਾਮ:",
+                regEmailLabel: "ਈਮੇਲ:",
+                regPasswordLabel: "ਪਾਸਵਰਡ:",
+                phoneLabel: "ਫੋਨ ਨੰਬਰ:",
+                registerBtn: "ਰਜਿਸਟਰ",
+                hasAccount: "ਕੀ ਤੁਹਾਡਾ ਪਹਿਲਾਂ ਤੋਂ ਇੱਕ ਖਾਤਾ ਹੈ?",
+                showLogin: "ਇੱਥੇ ਲਾਗਇਨ ਕਰੋ",
+                
+                // Header & Navigation
+                appTitle: "ਨਭਾ ਸਿਹਤ ਸੇਵਾ",
+                appSubtitle: "ਨਭਾ ਦੀ ਸੇਵਾ - ਪਟਿਆਲਾ ਤੋਂ 25 ਕਿਮੀ",
+                navHome: "ਘਰ",
+                navUpload: "ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ ਅਪਲੋਡ ਕਰੋ",
+                navMedicines: "ਦਵਾਈ ਸੂਚੀ",
+                navPrebook: "ਦਵਾਈ ਪਹਿਲਾਂ ਬੁੱਕ ਕਰੋ",
+                navProfile: "ਮੇਰਾ ਪ੍ਰੋਫਾਇਲ",
+                navEmergency: "ਐਮਰਜੈਂਸੀ",
+                
+                // Home Page
+                welcomeTitle: "ਨਭਾ ਪਿੰਡ ਸਿਹਤ ਸੇਵਾ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ",
+                welcomeSubtitle: "ਸਾਡੇ ਕਿਸਾਨ ਪਰਿਵਾਰਾਂ, ਬੁਜ਼ੁਰਗਾਂ, ਔਰਤਾਂ ਅਤੇ ਬੱਚਿਆਂ ਲਈ ਗੁਣਵੱਤਾ ਸਿਹਤ ਸੇਵਾ",
+                welcomeLocation: "🏘️ ਨਭਾ ਪਿੰਡ ਦੀ ਸੇਵਾ ਕਰਦੇ ਹੋਏ ਮਾਣ - ਪਟਿਆਲਾ ਤੋਂ 25 ਕਿਮੀ",
+                populationTitle: "👥 ਜਨਸੰਖਿਆ",
+                servicesTitle: "🏥 ਸੇਵਾਵਾਂ",
+                servicesDesc: "ਦਵਾਈ, ਸਲਾਹ, ਐਮਰਜੈਂਸੀ",
+                hoursTitle: "⏰ ਸਮਾਂ",
+                quickActionsTitle: "ਤੇਜ਼ ਕਿਰਿਆਵਾਂ",
+                quickUpload: "ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ ਅਪਲੋਡ ਕਰੋ",
+                quickMedicines: "ਦਵਾਈਆਂ ਬ੍ਰਾਊਜ਼ ਕਰੋ",
+                quickEmergency: "ਐਮਰਜੈਂਸੀ ਸਹਾਇਤਾ",
+                
+                // Upload Page
+                uploadTitle: "📄 ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ ਅਪਲੋਡ ਕਰੋ",
+                uploadInstructions: "📁 ਫਾਈਲਾਂ ਚੁਣਨ ਲਈ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ ਜਾਂ ਖਿੱਚੋ ਅਤੇ ਛੱਡੋ",
+                uploadFormats: "ਸਮਰਥਿਤ ਫਾਰਮੈਟ: JPG, PNG, PDF",
+                doctorLabel: "ਡਾਕਟਰ ਦਾ ਨਾਮ:",
+                dateLabel: "ਤਾਰੀਖ:",
+                notesLabel: "ਨੋਟਸ:",
+                savePrescriptionBtn: "💾 ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ ਸੇਵ ਕਰੋ",
+                
+                // Medicines Page
+                medicinesTitle: "💊 ਦਵਾਈ ਸੂਚੀ ਅਤੇ ਸਟਾਕ",
+                
+                // Prebook Page
+                prebookTitle: "📋 ਆਉਟ-ਆਫ-ਸਟਾਕ ਦਵਾਈਆਂ ਪਹਿਲਾਂ ਬੁੱਕ ਕਰੋ",
+                prebookDescription: "ਦਵਾਈਆਂ ਉਪਲੱਬਧ ਹੋਣ 'ਤੇ ਸੂਚਨਾ ਪ੍ਰਾਪਤ ਕਰੋ",
+                yourPrebooksTitle: "ਤੁਹਾਡੀ ਪ੍ਰੀ-ਬੁਕਿੰਗ",
+                adminTitle: "🛠️ ਐਡਮਿਨ ਮੋਡ (ਡੈਮੋ)",
+                adminDescription: "ਸੂਚਨਾਵਾਂ ਟਰਿਗਰ ਕਰਨ ਲਈ ਦਵਾਈਆਂ ਨੂੰ ਰੀਸਟਾਕ ਕਰਨ ਦੀ ਨਕਲ ਕਰੋ",
+                restockBtn: "📦 ਸਾਰੀਆਂ ਆਉਟ-ਆਫ-ਸਟਾਕ ਦਵਾਈਆਂ ਰੀਸਟਾਕ ਕਰੋ",
+                
+                // Profile Page
+                profileTitle: "👤 ਮੇਰਾ ਪ੍ਰੋਫਾਇਲ",
+                personalInfoTitle: "ਨਿੱਜੀ ਜਾਣਕਾਰੀ",
+                healthHistoryTitle: "ਸਿਹਤ ਇਤਿਹਾਸ",
+                prebookingsTitle: "ਸਰਗਰਮ ਪ੍ਰੀ-ਬੁਕਿੰਗ",
+                
+                // Emergency Page
+                emergencyTitle: "🚨 ਐਮਰਜੈਂਸੀ ਸੇਵਾਵਾਂ",
+                emergency24Title: "🕐 24/7 ਐਮਰਜੈਂਸੀ ਉਪਲਬਧ",
+                emergencyContact: "ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ: +91-1234-567-890",
+                farmInjuryTitle: "🚜 ਖੇਤੀ ਸੱਟ ਪ੍ਰਤਿਕਰਿਆ",
+                farmInjuryDesc: "ਖੇਤੀ ਦੁਰਘਟਨਾਵਾਂ ਲਈ ਤੁਰੰਤ ਡਾਕਟਰੀ ਧਿਆਨ",
+                monsoonTitle: "🌧️ ਮਾਨਸੂਨ ਸਿਹਤ ਸਹਾਇਤਾ",
+                monsoonDesc: "ਮਾਨਸੂਨ ਦੇ ਮੌਸਮ ਵਿੱਚ ਰੋਕਥਾਮ ਦੇਖਭਾਲ",
+                elderlyTitle: "👴 24/7 ਬੁਜ਼ੁਰਗ ਦੇਖਭਾਲ",
+                elderlyDesc: "ਸੀਨੀਅਰ ਸਿਟੀਜ਼ਨਾਂ ਲਈ ਵਿਸ਼ੇਸ਼ ਦੇਖਭਾਲ",
+                emergencyFormTitle: "ਐਮਰਜੈਂਸੀ ਬੇਨਤੀ ਫਾਰਮ",
+                emergencyTypeLabel: "ਐਮਰਜੈਂਸੀ ਦੀ ਕਿਸਮ:",
+                farmInjuryOption: "ਖੇਤੀ ਸੱਟ",
+                monsoonOption: "ਮਾਨਸੂਨ ਸਿਹਤ",
+                elderlyOption: "ਬੁਜ਼ੁਰਗ ਦੇਖਭਾਲ",
+                otherOption: "ਹੋਰ",
+                emergencyMessageLabel: "ਵੇਰਵਾ:",
+                submitEmergencyBtn: "🚨 ਐਮਰਜੈਂਸੀ ਬੇਨਤੀ ਜਮ੍ਹਾ ਕਰੋ",
+                
+                // Common
+                inStock: "ਸਟਾਕ ਵਿੱਚ",
+                outOfStock: "ਸਟਾਕ ਤੋਂ ਬਾਹਰ",
+                preBookBtn: "ਪ੍ਰੀ-ਬੁੱਕ ਕਰੋ",
+                viewBtn: "ਵੇਖੋ",
+                deleteBtn: "ਮਿਟਾਓ",
+                requestHelp: "ਸਹਾਇਤਾ ਦੀ ਬੇਨਤੀ",
+                prescriptionDetailsTitle: "ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ ਵੇਰਵੇ"
+            }
+        };
+
+        let currentLang = 'en';
+
+        // ================== DATA SERVICE (BACKEND EMULATION) ==================
+        class DataService {
+            constructor() {
+                this.initializeData();
+            }
+
+            // Initialize IndexedDB and sample data
+            async initializeData() {
+                // Initialize sample data if not exists
+                if (!localStorage.getItem('nabha_initialized')) {
+                    await this.createSampleData();
+                    localStorage.setItem('nabha_initialized', 'true');
+                }
+            }
+
+            // Create sample data for demo
+            async createSampleData() {
+                // Sample users
+                const sampleUsers = [
+                    {
+                        id: '1',
+                        email: 'admin@nabha.com',
+                        passwordHash: await this.hashPassword('password123'),
+                        name: 'Navdeep Singh',
+                        phone: '+91-9876543210',
+                        createdAt: new Date().toISOString()
+                    }
+                ];
+
+                // Sample medicines with mix of in-stock and out-of-stock
+                const sampleMedicines = [
+                    {id: '1', name: 'Paracetamol 500mg', stock: 50, price: 25, description: 'Pain relief and fever reducer'},
+                    {id: '2', name: 'Amoxicillin 250mg', stock: 0, price: 120, description: 'Antibiotic for bacterial infections'},
+                    {id: '3', name: 'Ibuprofen 400mg', stock: 30, price: 45, description: 'Anti-inflammatory pain reliever'},
+                    {id: '4', name: 'Cetirizine 10mg', stock: 0, price: 80, description: 'Antihistamine for allergies'},
+                    {id: '5', name: 'Omeprazole 20mg', stock: 25, price: 95, description: 'Proton pump inhibitor for acidity'},
+                    {id: '6', name: 'Metformin 500mg', stock: 40, price: 65, description: 'Diabetes medication'},
+                    {id: '7', name: 'Amlodipine 5mg', stock: 0, price: 110, description: 'Blood pressure medication'},
+                    {id: '8', name: 'Atorvastatin 20mg', stock: 20, price: 150, description: 'Cholesterol medication'},
+                    {id: '9', name: 'Levothyroxine 50mcg', stock: 35, price: 85, description: 'Thyroid hormone replacement'},
+                    {id: '10', name: 'Aspirin 75mg', stock: 60, price: 30, description: 'Blood thinner and pain relief'},
+                    {id: '11', name: 'Salbutamol Inhaler', stock: 0, price: 180, description: 'Bronchodilator for asthma'},
+                    {id: '12', name: 'Diclofenac Gel', stock: 15, price: 75, description: 'Topical pain relief'},
+                    {id: '13', name: 'Vitamin D3 1000IU', stock: 45, price: 55, description: 'Vitamin D supplement'},
+                    {id: '14', name: 'Iron Tablets', stock: 0, price: 40, description: 'Iron deficiency supplement'},
+                    {id: '15', name: 'Calcium Carbonate', stock: 25, price: 60, description: 'Calcium supplement'},
+                    {id: '16', name: 'Azithromycin 500mg', stock: 12, price: 200, description: 'Antibiotic for respiratory infections'},
+                    {id: '17', name: 'Dextromethorphan Syrup', stock: 0, price: 90, description: 'Cough suppressant'},
+                    {id: '18', name: 'ORS Sachets', stock: 100, price: 15, description: 'Oral rehydration salts'},
+                    {id: '19', name: 'Antiseptic Cream', stock: 30, price: 35, description: 'Wound care antiseptic'},
+                    {id: '20', name: 'Multivitamin Tablets', stock: 0, price: 120, description: 'Daily vitamin supplement'}
+                ];
+
+                // Sample prescriptions
+                const samplePrescriptions = [
+                    {
+                        id: '1',
+                        userId: '1',
+                        fileName: 'prescription_1.jpg',
+                        doctorName: 'Dr. Rajesh Kumar',
+                        date: '2024-01-15',
+                        notes: 'Follow-up visit for hypertension',
+                        uploadDate: new Date().toISOString()
+                    },
+                    {
+                        id: '2',
+                        userId: '1',
+                        fileName: 'prescription_2.pdf',
+                        doctorName: 'Dr. Priya Sharma',
+                        date: '2024-01-10',
+                        notes: 'Diabetes management consultation',
+                        uploadDate: new Date().toISOString()
+                    }
+                ];
+
+                // Sample prebookings
+                const samplePrebookings = [
+                    {
+                        id: '1',
+                        userId: '1',
+                        medicineId: '2',
+                        requestDate: new Date().toISOString(),
+                        notified: false
+                    },
+                    {
+                        id: '2',
+                        userId: '1',
+                        medicineId: '4',
+                        requestDate: new Date().toISOString(),
+                        notified: false
+                    }
+                ];
+
+                // Store in localStorage (In production, this would be API calls)
+                localStorage.setItem('nabha_users', JSON.stringify(sampleUsers));
+                localStorage.setItem('nabha_medicines', JSON.stringify(sampleMedicines));
+                localStorage.setItem('nabha_prescriptions', JSON.stringify(samplePrescriptions));
+                localStorage.setItem('nabha_prebookings', JSON.stringify(samplePrebookings));
+            }
+
+            // Authentication methods
+            async hashPassword(password) {
+                // In production, use proper server-side hashing with salt
+                // This is just a demo implementation
+                const encoder = new TextEncoder();
+                const data = encoder.encode(password);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+
+            async login(email, password) {
+                // In production: POST /api/auth/login
+                const users = JSON.parse(localStorage.getItem('nabha_users') || '[]');
+                const passwordHash = await this.hashPassword(password);
+                const user = users.find(u => u.email === email && u.passwordHash === passwordHash);
+                
+                if (user) {
+                    localStorage.setItem('nabha_current_user', JSON.stringify(user));
+                    return { success: true, user };
+                }
+                return { success: false, message: 'Invalid credentials' };
+            }
+
+            async register(userData) {
+                // In production: POST /api/auth/register
+                const users = JSON.parse(localStorage.getItem('nabha_users') || '[]');
+                
+                if (users.find(u => u.email === userData.email)) {
+                    return { success: false, message: 'Email already exists' };
+                }
+
+                const newUser = {
+                    id: Date.now().toString(),
+                    ...userData,
+                    passwordHash: await this.hashPassword(userData.password),
+                    createdAt: new Date().toISOString()
+                };
+                delete newUser.password;
+
+                users.push(newUser);
+                localStorage.setItem('nabha_users', JSON.stringify(users));
+                localStorage.setItem('nabha_current_user', JSON.stringify(newUser));
+                
+                return { success: true, user: newUser };
+            }
+
+            getCurrentUser() {
+                return JSON.parse(localStorage.getItem('nabha_current_user') || 'null');
+            }
+
+            logout() {
+                localStorage.removeItem('nabha_current_user');
+            }
+
+            // Medicine methods
+            getMedicines() {
+                // In production: GET /api/medicines
+                return JSON.parse(localStorage.getItem('nabha_medicines') || '[]');
+            }
+
+            getMedicine(id) {
+                const medicines = this.getMedicines();
+                return medicines.find(m => m.id === id);
+            }
+
+            updateMedicineStock(id, newStock) {
+                // In production: PUT /api/medicines/{id}/stock
+                const medicines = this.getMedicines();
+                const medicine = medicines.find(m => m.id === id);
+                if (medicine) {
+                    medicine.stock = newStock;
+                    localStorage.setItem('nabha_medicines', JSON.stringify(medicines));
+                    return true;
+                }
+                return false;
+            }
+
+            // Prescription methods
+            getPrescriptions(userId = null) {
+                // In production: GET /api/prescriptions?userId={userId}
+                const prescriptions = JSON.parse(localStorage.getItem('nabha_prescriptions') || '[]');
+                return userId ? prescriptions.filter(p => p.userId === userId) : prescriptions;
+            }
+
+            addPrescription(prescriptionData) {
+                // In production: POST /api/prescriptions
+                const prescriptions = this.getPrescriptions();
+                const newPrescription = {
+                    id: Date.now().toString(),
+                    ...prescriptionData,
+                    uploadDate: new Date().toISOString()
+                };
+                prescriptions.push(newPrescription);
+                localStorage.setItem('nabha_prescriptions', JSON.stringify(prescriptions));
+                return newPrescription;
+            }
+
+            deletePrescription(id) {
+                // In production: DELETE /api/prescriptions/{id}
+                const prescriptions = this.getPrescriptions();
+                const filtered = prescriptions.filter(p => p.id !== id);
+                localStorage.setItem('nabha_prescriptions', JSON.stringify(filtered));
+                return true;
+            }
+
+            // Prebooking methods
+            getPrebookings(userId = null) {
+                // In production: GET /api/prebookings?userId={userId}
+                const prebookings = JSON.parse(localStorage.getItem('nabha_prebookings') || '[]');
+                return userId ? prebookings.filter(p => p.userId === userId) : prebookings;
+            }
+
+            addPrebooking(userId, medicineId) {
+                // In production: POST /api/prebookings
+                const prebookings = this.getPrebookings();
+                
+                // Check if already exists
+                if (prebookings.find(p => p.userId === userId && p.medicineId === medicineId)) {
+                    return { success: false, message: 'Already pre-booked' };
+                }
+
+                const newPrebooking = {
+                    id: Date.now().toString(),
+                    userId,
+                    medicineId,
+                    requestDate: new Date().toISOString(),
+                    notified: false
+                };
+                prebookings.push(newPrebooking);
+                localStorage.setItem('nabha_prebookings', JSON.stringify(prebookings));
+                return { success: true, prebooking: newPrebooking };
+            }
+
+            // Emergency methods
+            submitEmergencyRequest(userId, type, message) {
+                // In production: POST /api/emergency
+                const requests = JSON.parse(localStorage.getItem('nabha_emergency_requests') || '[]');
+                const newRequest = {
+                    id: Date.now().toString(),
+                    userId,
+                    type,
+                    message,
+                    timestamp: new Date().toISOString(),
+                    status: 'submitted'
+                };
+                requests.push(newRequest);
+                localStorage.setItem('nabha_emergency_requests', JSON.stringify(requests));
+                return newRequest;
+            }
+
+            // Restock simulation for demo
+            restockAllMedicines() {
+                const medicines = this.getMedicines();
+                const prebookings = this.getPrebookings();
+                const notifiedUsers = new Set();
+
+                medicines.forEach(medicine => {
+                    if (medicine.stock === 0) {
+                        medicine.stock = Math.floor(Math.random() * 50) + 10; // Random stock 10-60
+                        
+                        // Find users who pre-booked this medicine
+                        const relatedPrebookings = prebookings.filter(p => p.medicineId === medicine.id && !p.notified);
+                        relatedPrebookings.forEach(pb => {
+                            pb.notified = true;
+                            notifiedUsers.add(pb.userId);
+                        });
+                    }
+                });
+
+                localStorage.setItem('nabha_medicines', JSON.stringify(medicines));
+                localStorage.setItem('nabha_prebookings', JSON.stringify(prebookings));
+                
+                return { restockedCount: medicines.filter(m => m.stock > 0).length, notifiedUsers: Array.from(notifiedUsers) };
+            }
+        }
+
+        // ================== APPLICATION STATE ==================
+        let dataService;
+        let currentUser = null;
+        let selectedFiles = [];
+
+        // ================== TRANSLATION FUNCTIONS ==================
+        function updateLanguage(lang) {
+            currentLang = lang;
+            
+            // Update language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            // Update all translatable elements
+            Object.keys(translations[lang]).forEach(key => {
+                const elements = document.querySelectorAll(`#${key}`);
+                elements.forEach(el => {
+                    if (el.tagName === 'INPUT' && (el.type === 'submit' || el.type === 'button')) {
+                        el.value = translations[lang][key];
+                    } else if (el.tagName === 'BUTTON') {
+                        // Preserve icons and update text
+                        const icon = el.innerHTML.match(/^[^\w\s]+\s*/);
+                        el.innerHTML = (icon ? icon[0] : '') + translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                });
+            });
+
+            // Update placeholders
+            const searchInput = document.getElementById('medicineSearch');
+            if (searchInput) {
+                const placeholders = {
+                    en: 'Search medicines...',
+                    hi: 'दवाइयां खोजें...',
+                    pa: 'ਦਵਾਈਆਂ ਖੋਜੋ...'
+                };
+                searchInput.placeholder = placeholders[lang];
+            }
+
+            // Store preference
+            localStorage.setItem('nabha_language', lang);
+        }
+
+        // ================== UTILITY FUNCTIONS ==================
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 1.2rem;">
+                        ${type === 'success' ? '✅' : type === 'error' ? '❌' : '⚠️'}
+                    </span>
+                    <span>${message}</span>
+                </div>
+            `;
+            notification.className = `notification ${type} show`;
+            
+            // Auto-hide notification
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        function showBrowserNotification(title, message) {
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(title, {
+                    body: message,
+                    icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="50">🏥</text></svg>'
+                });
+            } else if ('Notification' in window && Notification.permission !== 'denied') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        showBrowserNotification(title, message);
+                    }
+                });
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN');
+        }
+
+        function formatCurrency(amount) {
+            return `₹${amount}`;
+        }
+
+        // ================== PAGE NAVIGATION ==================
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.page === pageId);
+            });
+
+            // Load page-specific data
+            switch(pageId) {
+                case 'medicines':
+                    loadMedicines();
+                    break;
+                case 'upload':
+                    loadPrescriptions();
+                    break;
+                case 'prebook':
+                    loadPrebookings();
+                    break;
+                case 'profile':
+                    loadProfile();
+                    break;
+            }
+        }
+
+        // ================== AUTHENTICATION ==================
+        function showAuthPage(pageType) {
+            document.querySelectorAll('#authPages .page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageType + 'Page').classList.add('active');
+        }
+
+        function checkAuth() {
+            currentUser = dataService.getCurrentUser();
+            if (currentUser) {
+                document.getElementById('authPages').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                loadHomePage();
+            } else {
+                document.getElementById('authPages').style.display = 'block';
+                document.getElementById('mainApp').style.display = 'none';
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const result = await dataService.login(email, password);
+            if (result.success) {
+                currentUser = result.user;
+                checkAuth();
+                showNotification('Login successful! Welcome to Nabha Healthcare.');
+            } else {
+                showNotification('Invalid email or password. Try admin@nabha.com / password123', 'error');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const formData = {
+                name: document.getElementById('registerName').value,
+                email: document.getElementById('registerEmail').value,
+                password: document.getElementById('registerPassword').value,
+                phone: document.getElementById('registerPhone').value
+            };
+
+            const result = await dataService.register(formData);
+            if (result.success) {
+                currentUser = result.user;
+                checkAuth();
+                showNotification('Registration successful! Welcome to Nabha Healthcare.');
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+
+        function handleLogout() {
+            dataService.logout();
+            currentUser = null;
+            checkAuth();
+            showNotification('Logged out successfully.');
+        }
+
+        // ================== MEDICINE CATALOG ==================
+        function loadMedicines() {
+            const medicines = dataService.getMedicines();
+            const grid = document.getElementById('medicineGrid');
+            const searchInput = document.getElementById('medicineSearch');
+            
+            function renderMedicines(filteredMedicines = medicines) {
+                grid.innerHTML = filteredMedicines.map(medicine => {
+                    const isOutOfStock = medicine.stock === 0;
+                    const stockClass = isOutOfStock ? 'out-of-stock' : 'in-stock';
+                    const stockText = isOutOfStock ? translations[currentLang].outOfStock : `${translations[currentLang].inStock}: ${medicine.stock}`;
+                    
+                    return `
+                        <div class="medicine-card">
+                            <h3>💊 ${medicine.name}</h3>
+                            <p>${medicine.description}</p>
+                            <div class="medicine-price">Price: ${formatCurrency(medicine.price)}</div>
+                            <div class="stock-status ${stockClass}">${stockText}</div>
+                            ${isOutOfStock ? 
+                                `<button class="btn" onclick="prebook('${medicine.id}')">
+                                    <span>📋</span> ${translations[currentLang].preBookBtn}
+                                </button>` :
+                                `<button class="btn btn-success" disabled>
+                                    <span>✅</span> Available
+                                </button>`
+                            }
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            renderMedicines();
+
+            // Enhanced search functionality with debounce
+            let searchTimeout;
+            searchInput.oninput = (e) => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    const query = e.target.value.toLowerCase();
+                    const filtered = medicines.filter(m => 
+                        m.name.toLowerCase().includes(query) || 
+                        m.description.toLowerCase().includes(query)
+                    );
+                    renderMedicines(filtered);
+                }, 300);
+            };
+        }
+
+        function prebook(medicineId) {
+            const result = dataService.addPrebooking(currentUser.id, medicineId);
+            if (result.success) {
+                const medicine = dataService.getMedicine(medicineId);
+                showNotification(`Pre-booked ${medicine.name}. You'll be notified when it's available.`);
+                loadMedicines(); // Refresh the display
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+
+        // ================== PRESCRIPTION UPLOAD ==================
+        function setupFileUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+
+            uploadArea.onclick = () => fileInput.click();
+
+            uploadArea.ondragover = (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            };
+
+            uploadArea.ondragleave = () => {
+                uploadArea.classList.remove('dragover');
+            };
+
+            uploadArea.ondrop = (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                handleFiles(e.dataTransfer.files);
+            };
+
+            fileInput.onchange = (e) => {
+                handleFiles(e.target.files);
+            };
+        }
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files);
+            const uploadArea = document.getElementById('uploadArea');
+            
+            if (selectedFiles.length > 0) {
+                uploadArea.innerHTML = `
+                    <div class="upload-content">
+                        <div class="upload-icon">✅</div>
+                        <p><strong>${selectedFiles.length} file(s) selected:</strong></p>
+                        <ul style="text-align: left; max-width: 400px; margin: 1rem auto; list-style: none; padding: 0;">
+                            ${selectedFiles.map(f => `
+                                <li style="background: var(--primary-light); padding: 0.5rem 1rem; margin: 0.5rem 0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                                    <span>📄 ${f.name}</span>
+                                    <small style="color: var(--text-light);">${(f.size/1024/1024).toFixed(2)}MB</small>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <p style="color: var(--success); font-weight: 600;">Ready to upload! Fill in the details below.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function handlePrescriptionSubmit(e) {
+            e.preventDefault();
+            
+            if (selectedFiles.length === 0) {
+                showNotification('Please select at least one file to upload.', 'error');
+                return;
+            }
+
+            const prescriptionData = {
+                userId: currentUser.id,
+                fileName: selectedFiles[0].name, // In production, would be server-generated
+                doctorName: document.getElementById('doctorName').value,
+                date: document.getElementById('prescriptionDate').value,
+                notes: document.getElementById('prescriptionNotes').value
+            };
+
+            const newPrescription = dataService.addPrescription(prescriptionData);
+            showNotification('Prescription uploaded successfully!');
+            
+            // Reset form
+            document.getElementById('prescriptionForm').reset();
+            selectedFiles = [];
+            document.getElementById('uploadArea').innerHTML = `
+                <p id="uploadInstructions">${translations[currentLang].uploadInstructions}</p>
+                <p id="uploadFormats">${translations[currentLang].uploadFormats}</p>
+            `;
+            
+            loadPrescriptions();
+        }
+
+        function loadPrescriptions() {
+            const prescriptions = dataService.getPrescriptions(currentUser.id);
+            const list = document.getElementById('prescriptionList');
+            
+            list.innerHTML = prescriptions.map(prescription => `
+                <div class="prescription-item">
+                    <div class="prescription-info">
+                        <h4>📄 ${prescription.fileName}</h4>
+                        <p><strong>Doctor:</strong> ${prescription.doctorName || 'Not specified'}</p>
+                        <p><strong>Date:</strong> ${prescription.date || 'Not specified'}</p>
+                        <p><strong>Uploaded:</strong> ${formatDate(prescription.uploadDate)}</p>
+                        ${prescription.notes ? `<p><strong>Notes:</strong> ${prescription.notes}</p>` : ''}
+                    </div>
+                    <div>
+                        <button class="btn btn-secondary" onclick="viewPrescription('${prescription.id}')">${translations[currentLang].viewBtn}</button>
+                        <button class="btn" style="background: #dc3545;" onclick="deletePrescription('${prescription.id}')">${translations[currentLang].deleteBtn}</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewPrescription(id) {
+            const prescription = dataService.getPrescriptions().find(p => p.id === id);
+            if (prescription) {
+                const modal = document.getElementById('prescriptionModal');
+                const details = document.getElementById('prescriptionDetails');
+                
+                details.innerHTML = `
+                    <h4>📄 ${prescription.fileName}</h4>
+                    <p><strong>Doctor:</strong> ${prescription.doctorName || 'Not specified'}</p>
+                    <p><strong>Date:</strong> ${prescription.date || 'Not specified'}</p>
+                    <p><strong>Uploaded:</strong> ${formatDate(prescription.uploadDate)}</p>
+                    ${prescription.notes ? `<p><strong>Notes:</strong> ${prescription.notes}</p>` : ''}
+                    <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 5px;">
+                        <p><em>📱 In production, prescription image/PDF would be displayed here</em></p>
+                    </div>
+                `;
+                
+                modal.style.display = 'block';
+            }
+        }
+
+        function deletePrescription(id) {
+            if (confirm('Are you sure you want to delete this prescription?')) {
+                dataService.deletePrescription(id);
+                showNotification('Prescription deleted successfully.');
+                loadPrescriptions();
+            }
+        }
+
+        // ================== PREBOOKINGS ==================
+        function loadPrebookings() {
+            const prebookings = dataService.getPrebookings(currentUser.id);
+            const medicines = dataService.getMedicines();
+            const list = document.getElementById('prebookList');
+            
+            if (prebookings.length === 0) {
+                list.innerHTML = '<p>No pre-bookings yet. Visit the Medicine Catalog to pre-book out-of-stock medicines.</p>';
+                return;
+            }
+
+            list.innerHTML = prebookings.map(prebooking => {
+                const medicine = medicines.find(m => m.id === prebooking.medicineId);
+                if (!medicine) return '';
+                
+                const isAvailable = medicine.stock > 0;
+                const statusClass = prebooking.notified ? 'in-stock' : (isAvailable ? 'in-stock' : 'out-of-stock');
+                const statusText = prebooking.notified ? 'Notified ✓' : (isAvailable ? 'Available Now!' : 'Out of Stock');
+                
+                return `
+                    <div class="prescription-item">
+                        <div class="prescription-info">
+                            <h4>💊 ${medicine.name}</h4>
+                            <p><strong>Price:</strong> ${formatCurrency(medicine.price)}</p>
+                            <p><strong>Requested:</strong> ${formatDate(prebooking.requestDate)}</p>
+                            <div class="stock-status ${statusClass}">${statusText}</div>
+                        </div>
+                        <div>
+                            ${isAvailable ? '<button class="btn">Available Now</button>' : '<button class="btn btn-secondary" disabled>Waiting...</button>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function simulateRestock() {
+            const result = dataService.restockAllMedicines();
+            
+            showNotification(`Restocked ${result.restockedCount} medicines! Notifications sent to ${result.notifiedUsers.length} users.`);
+            
+            // Show browser notification
+            showBrowserNotification(
+                'Medicine Restock Alert!',
+                'Your pre-booked medicines are now available. Check the app for details.'
+            );
+            
+            loadMedicines();
+            loadPrebookings();
+        }
+
+        // ================== PROFILE ==================
+        function loadProfile() {
+            const profileInfo = document.getElementById('profileInfo');
+            const userPrescriptions = document.getElementById('userPrescriptions');
+            const userPrebookings = document.getElementById('userPrebookings');
+
+            // Personal information
+            profileInfo.innerHTML = `
+                <p><strong>Name:</strong> ${currentUser.name}</p>
+                <p><strong>Email:</strong> ${currentUser.email}</p>
+                <p><strong>Phone:</strong> ${currentUser.phone}</p>
+                <p><strong>Member Since:</strong> ${formatDate(currentUser.createdAt)}</p>
+            `;
+
+            // Prescriptions
+            const prescriptions = dataService.getPrescriptions(currentUser.id);
+            userPrescriptions.innerHTML = prescriptions.length > 0 ? 
+                `<p>${prescriptions.length} prescriptions uploaded</p>` : 
+                '<p>No prescriptions uploaded yet.</p>';
+
+            // Prebookings
+            const prebookings = dataService.getPrebookings(currentUser.id);
+            userPrebookings.innerHTML = prebookings.length > 0 ? 
+                `<p>${prebookings.length} medicines pre-booked</p>` : 
+                '<p>No pre-bookings yet.</p>';
+        }
+
+        // ================== EMERGENCY ==================
+        function requestEmergency(type) {
+            const typeLabels = {
+                farm_injury: 'Farm Injury Response',
+                monsoon_health: 'Monsoon Health Support',
+                elderly_care: '24/7 Elderly Care'
+            };
+
+            const message = `Emergency request for ${typeLabels[type]}. Immediate assistance needed.`;
+            dataService.submitEmergencyRequest(currentUser.id, type, message);
+            
+            showNotification('Emergency request submitted! Our team will contact you immediately.', 'success');
+            showBrowserNotification('Emergency Request Submitted', 'Our healthcare team has been notified and will contact you shortly.');
+        }
+
+        function handleEmergencySubmit(e) {
+            e.preventDefault();
+            
+            const type = document.getElementById('emergencyType').value;
+            const message = document.getElementById('emergencyMessage').value;
+            
+            dataService.submitEmergencyRequest(currentUser.id, type, message);
+            showNotification('Emergency request submitted successfully!');
+            
+            document.getElementById('emergencyForm').reset();
+        }
+        // ================== SYMPTOM CHECKER ==================
+document.getElementById("symptomForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const symptoms = document.getElementById("symptomInput").value;
+    const outputBox = document.getElementById("symptomResult");
+    const aiOutput = document.getElementById("aiOutput");
+
+    aiOutput.innerText = "Checking symptoms...";
+    outputBox.style.display = "block";
+
+    try {
+        // Simple offline logic
+        let response = "";
+        if (symptoms.toLowerCase().includes("fever") || symptoms.toLowerCase().includes("cough")) {
+            response = "Possible causes: Common Cold, Flu";
+        } else if (symptoms.toLowerCase().includes("headache") && symptoms.toLowerCase().includes("nausea")) {
+            response = "Possible causes: Migraine, Dehydration, or Food Poisoning.";
+        } else {
+            response = "I could not match these symptoms. Please consult a doctor.";
+        }
+        aiOutput.innerText = response;
+
+        // ⚡ For real AI (OpenAI API), replace above with fetch() code
+    } catch (error) {
+        aiOutput.innerText = "Error checking symptoms. Try again later.";
+    }
+});
+
+
+        // ================== HOME PAGE ==================
+        function loadHomePage() {
+            // Could add dynamic content here like recent prescriptions, alerts, etc.
+            showPage('home');
+        }
+
+        // ================== EVENT LISTENERS ==================
+        function setupEventListeners() {
+            // Authentication
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('showRegister').addEventListener('click', () => showAuthPage('register'));
+            document.getElementById('showLogin').addEventListener('click', () => showAuthPage('login'));
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+
+            // Language switching
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => updateLanguage(btn.dataset.lang));
+            });
+
+            // Navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', () => showPage(item.dataset.page));
+            });
+
+            // Prescription upload
+            document.getElementById('prescriptionForm').addEventListener('submit', handlePrescriptionSubmit);
+
+            // Emergency form
+            document.getElementById('emergencyForm').addEventListener('submit', handleEmergencySubmit);
+
+            // Restock button
+            document.getElementById('restockBtn').addEventListener('click', simulateRestock);
+
+            // Modal close
+            document.querySelector('.close').addEventListener('click', () => {
+                document.getElementById('prescriptionModal').style.display = 'none';
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                const modal = document.getElementById('prescriptionModal');
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // ================== INITIALIZATION ==================
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Initialize data service
+            dataService = new DataService();
+            await dataService.initializeData();
+            
+            // Setup file upload
+            setupFileUpload();
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Load saved language preference
+            const savedLang = localStorage.getItem('nabha_language') || 'en';
+            updateLanguage(savedLang);
+            
+            // Check authentication
+            checkAuth();
+            
+            // Request notification permission
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        });
+    </script>
+</body>
+</html>
